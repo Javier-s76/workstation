@@ -1,13 +1,13 @@
 { ... }: {
   programs.git = {
     enable = true;
-    userName = "anth"; # Cambia por tu nombre de GitHub si lo prefieres
-    userEmail = "javieralbayero72@gmail.com";
-
-    extraConfig = {
+    settings = {
+      user = {
+        name = "anth";
+        email = "javieralbayero72@gmail.com";
+      };
       init.defaultBranch = "main";
       push.autoSetupRemote = true;
     };
   };
 }
-
