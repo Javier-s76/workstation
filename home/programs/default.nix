@@ -18,6 +18,8 @@
     onefetch
     btop
     tmux
+    qbittorrent
+    brightnessctl
     fuzzel
     fastfetch
   ];

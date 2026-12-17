@@ -33,6 +33,11 @@ nord = {
     "aurora4": "#b48ead",
 }
 
+os.environ["MOZ_ENABLE_WAYLAND"] = "1"
+os.environ["QT_QPA_PLATFORM"] = "wayland"
+os.environ["SDL_VIDEODRIVER"] = "wayland"
+os.environ["NIXOS_OZONE_WL"] = "1"  # Para apps Electron/Chromium
+
 
 @hook.subscribe.startup_once
 def autostart():
@@ -76,12 +81,55 @@ def search() -> None:
 
 
 keys = [
+    Key(
+        [],
+        "XF86AudioRaiseVolume",
+        lazy.spawn("wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+"),
+        desc="Subir volumen",
+    ),
+    Key(
+        [],
+        "XF86AudioLowerVolume",
+        lazy.spawn("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),
+        desc="Bajar volumen",
+    ),
+    Key(
+        [],
+        "XF86AudioMute",
+        lazy.spawn("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),
+        desc="Silenciar audio",
+    ),
+    Key(
+        [],
+        "XF86AudioMicMute",
+        lazy.spawn("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),
+        desc="Silenciar micrófono",
+    ),
+    Key(
+        [],
+        "XF86MonBrightnessUp",
+        lazy.spawn("brightnessctl set +5%"),
+        desc="Subir brillo 5%",
+    ),
+    Key(
+        [],
+        "XF86MonBrightnessDown",
+        lazy.spawn("brightnessctl set 5%-"),
+        desc="Bajar brillo 5%",
+    ),
     Key([mod], "d", lazy.spawn("fuzzel"), desc="Launcher"),
     Key([mod], "p", lazy.spawn("/home/anth/.local/bin/wallpaper"), desc="Wallpaper"),
     Key([mod], "h", lazy.layout.left(), desc="Move focus to left"),
     Key([mod], "l", lazy.layout.right(), desc="Move focus to right"),
     Key([mod], "j", lazy.layout.down(), desc="Move focus down"),
     Key([mod], "k", lazy.layout.up(), desc="Move focus up"),
+    Key([mod, "control"], "h", lazy.layout.grow_left(), desc="Grow window to the left"),
+    Key(
+        [mod, "control"], "l", lazy.layout.grow_right(), desc="Grow window to the right"
+    ),
+    Key([mod, "control"], "j", lazy.layout.grow_down(), desc="Grow window down"),
+    Key([mod, "control"], "k", lazy.layout.grow_up(), desc="Grow window up"),
+    Key([mod], "n", lazy.layout.normalize(), desc="Reset all window sizes"),
     Key([mod], "space", lazy.layout.next(), desc="Move window focus to other window"),
     Key(
         [mod, "shift"], "h", lazy.layout.shuffle_left(), desc="Move window to the left"
