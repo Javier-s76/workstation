@@ -1,13 +1,19 @@
-{ ... }: {
+{ config, pkgs, ... }: {
     boot.plymouth = {
       enable = true;
-      theme = "bgrt";
+      theme = "nixos-bgrt";
+      themePackages = with pkgs; [
+		nixos-bgrt-plymouth
+	];
     };
+
+    boot.initrd.kernelModules = [
+		"i915"
+	];
     boot.consoleLogLevel = 0;
-    boot.initrd.verbose = false;
     boot.kernelParams = [
       "quiet"
-      "spalsh"
+      "splash"
       "boot.shell_on_fail"
       "loglevel=3"
       "rd.systemd.show_status=false"

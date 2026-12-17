@@ -17,11 +17,10 @@
       ls = "eza --icons";
       ll = "eza -l --icons";
       la = "eza -la --icons";
-      ff = "fastfetch -c examples/8";
+      ff = "fastfetch -c examples/32";
       update = "sudo nixos-rebuild switch --flake .#nixos";
       hms = "home-manager switch";
       clean = "nix-collect-garbage -d";
     };
   };
 }
-

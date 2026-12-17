@@ -1,6 +1,6 @@
 { pkgs, ... }: {
     fonts.packages = with pkgs; [
-      nerd-fonts.go-mono
+      nerd-fonts.jetbrains-mono
       nerd-fonts.fira-code
     ];
   }

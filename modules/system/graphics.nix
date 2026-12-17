@@ -1,4 +1,14 @@
-{ pkgs, ... }: {
+{ config, pkgs, ... }: {
+
+   services.xserver.enable = false;
+    xdg.portal = {
+	enable = true;
+	extraPortals = [
+		pkgs.xdg-desktop-portal-wlr
+		pkgs.xdg-desktop-portal-gtk
+	];
+};
+
     hardware.graphics = {
       enable = true;
       enable32Bit = true;

@@ -1,14 +1,16 @@
 { pkgs, ... }: {
     programs.firefox.enable = true;
+    programs.dconf.enable = true;
     programs.zsh.enable = true;
-    programs.noctalia.enable = true;
-    programs.umbriel = {
-      enable = true;
-      package = pkgs.umbriel;
-    };
+    services.xserver.windowManager.qtile = {
+		enable = true;
+		extraPackages = python3Packages: with python3Packages; [
+			qtile-extras
+		];
+	};
     environment.systemPackages = with pkgs; [
       wget gcc git curl pciutils lm_sensors
-      xwayland-satellite nil rust-analyzer
-      alejandra rustfmt cargo clippy
+      pyright ruff nil nixfmt-rfc-style
+      tree-sitter
     ];
   }
