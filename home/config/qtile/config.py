@@ -264,7 +264,7 @@ def create_widget_list() -> list:
         ),
         # Lupa (\uf002)
         extra_widget.TextBox(
-            text=" \uf002 Search:",
+            text=" \uf002 Search",
             fontsize=12,
             background=stroke_color,
             foreground=nord["aurora4"],
@@ -337,7 +337,7 @@ def create_widget_list() -> list:
             extra_widget.Battery(
                 battery=bat_name,
                 background=nord["polar0"],
-                foreground=nord["snow1"],
+                foreground=nord["frost1"],
                 charge_char="\uf0e7",
                 discharge_char="\uf242",
                 empty_char="\uf244",
