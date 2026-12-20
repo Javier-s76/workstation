@@ -11,27 +11,10 @@ from libqtile.utils import guess_terminal
 from qtile_extras import widget as extra_widget
 from qtile_extras.widget.decorations import PowerLineDecoration
 
+from themes import THEMES
+
 mod = "mod4"
 terminal = guess_terminal()
-
-nord = {
-    "polar0": "#2e3440",
-    "polar1": "#3b4252",
-    "polar2": "#434c5e",
-    "polar3": "#4c566a",
-    "snow0": "#d8dee9",
-    "snow1": "#e5e9f0",
-    "snow2": "#eceff4",
-    "frost0": "#8fbcbb",
-    "frost1": "#88c0d0",
-    "frost2": "#81a1c1",
-    "frost3": "#5e81ac",
-    "aurora0": "#bf616a",
-    "aurora1": "#d08770",
-    "aurora2": "#ebcb8b",
-    "aurora3": "#a3be8c",
-    "aurora4": "#b48ead",
-}
 
 os.environ["MOZ_ENABLE_WAYLAND"] = "1"
 os.environ["QT_QPA_PLATFORM"] = "wayland"
@@ -49,6 +32,18 @@ def autostart():
             subprocess.Popen(["swaybg", "-i", wallpaper, "-m", "fill"])
 
 
+def load_theme() -> dict:
+    theme_file = os.path.expanduser("~/.cache/current_theme")
+    theme_name = "nord"  # DEFAULT
+    if os.path.exists(theme_file):
+        with open(theme_file, "r") as f:
+            saved = f.read().strip()
+            if saved in THEMES:
+                theme_name = saved
+    return THEMES[theme_name]
+
+
+nord = load_theme()
 wl_input_rules = {
     "type:touchpad": InputConfig(
         tap=True,
@@ -119,6 +114,12 @@ keys = [
     ),
     Key([mod], "d", lazy.spawn("fuzzel"), desc="Launcher"),
     Key([mod], "p", lazy.spawn("/home/anth/.local/bin/wallpaper"), desc="Wallpaper"),
+    Key(
+        [mod, "shift"],
+        "t",
+        lazy.spawn("/home/anth/.local/bin/theme-selector"),
+        desc="Change Theme",
+    ),
     Key([mod], "h", lazy.layout.left(), desc="Move focus to left"),
     Key([mod], "l", lazy.layout.right(), desc="Move focus to right"),
     Key([mod], "j", lazy.layout.down(), desc="Move focus down"),
